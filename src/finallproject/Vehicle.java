@@ -4,6 +4,8 @@
  */
 package finallproject;
 
+import static javafx.util.Duration.seconds;
+
 /**
  *
  * @author omarr
@@ -19,6 +21,11 @@ public abstract class Vehicle {
     private double y;
     private double heading;
     private double steeringPenaltyTime;
+    private double boostMultiplier = 1.0;
+    private double boostTimeRemaining = 0;
+    
+    
+  
 
     public Vehicle(String name, double topSpeed,
             double acceleration, double handling) {
@@ -141,16 +148,27 @@ public abstract class Vehicle {
     
     public void move(double deltaTime) {
 
-        double angle = Math.toRadians(heading);
+    double angle = Math.toRadians(heading);
 
-        x += speed * Math.cos(angle) * deltaTime;
-        y += speed * Math.sin(angle) * deltaTime;
+    double currentSpeed = speed;
 
-        steeringPenaltyTime
-                = Math.max(0, steeringPenaltyTime - deltaTime);
+    if (boostTimeRemaining > 0) {
+        currentSpeed *= boostMultiplier;
+        boostTimeRemaining = Math.max(0, boostTimeRemaining - deltaTime);
+    } else {
+        boostMultiplier = 1.0;
     }
 
-    
+    x += currentSpeed * Math.cos(angle) * deltaTime;
+    y += currentSpeed * Math.sin(angle) * deltaTime;
+
+    steeringPenaltyTime
+            = Math.max(0, steeringPenaltyTime - deltaTime);
+}
     public abstract void onCollision();
+    public void applyBoost(double multiplier, double duration) {
+    boostMultiplier = multiplier;
+    boostTimeRemaining = duration;
+}
 
 }
