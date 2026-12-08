@@ -4,8 +4,6 @@
  */
 package finallproject;
 
-
-
 /**
  *
  * @author omarr
@@ -23,9 +21,6 @@ public abstract class Vehicle {
     private double steeringPenaltyTime;
     private double boostMultiplier = 1.0;
     private double boostTimeRemaining = 0;
-    
-    
-  
 
     public Vehicle(String name, double topSpeed,
             double acceleration, double handling) {
@@ -42,7 +37,6 @@ public abstract class Vehicle {
         this.steeringPenaltyTime = 0;
     }
 
-   
     public String getName() {
         return name;
     }
@@ -79,7 +73,6 @@ public abstract class Vehicle {
         return steeringPenaltyTime;
     }
 
-    
     public void setSpeed(double speed) {
         if (speed > topSpeed) {
             this.speed = topSpeed;
@@ -118,7 +111,6 @@ public abstract class Vehicle {
         }
     }
 
-    
     public void reverse() {
         if (speed > 0) {
             brake();
@@ -127,7 +119,6 @@ public abstract class Vehicle {
         }
     }
 
-    
     public void turnLeft() {
         if (steeringPenaltyTime > 0) {
             heading -= 0;
@@ -136,7 +127,6 @@ public abstract class Vehicle {
         }
     }
 
-    
     public void turnRight() {
         if (steeringPenaltyTime > 0) {
             heading += 0;
@@ -145,31 +135,39 @@ public abstract class Vehicle {
         }
     }
 
-    
     public void move(double deltaTime) {
 
-    double angle = Math.toRadians(heading);
+        double angle = Math.toRadians(heading);
 
-    double currentSpeed = speed;
+        double currentSpeed = speed;
 
-    if (boostTimeRemaining > 0) {
-        currentSpeed *= boostMultiplier;
-        boostTimeRemaining = Math.max(0, boostTimeRemaining - deltaTime);
-    } else {
-        boostMultiplier = 1.0;
+        if (boostTimeRemaining > 0) {
+            currentSpeed *= boostMultiplier;
+            boostTimeRemaining = Math.max(0, boostTimeRemaining - deltaTime);
+        } else {
+            boostMultiplier = 1.0;
+        }
+
+        x += currentSpeed * Math.cos(angle) * deltaTime;
+        y += currentSpeed * Math.sin(angle) * deltaTime;
+
+        steeringPenaltyTime
+                = Math.max(0, steeringPenaltyTime - deltaTime);
     }
 
-    x += currentSpeed * Math.cos(angle) * deltaTime;
-    y += currentSpeed * Math.sin(angle) * deltaTime;
+    public double getBoostTimeRemaining() {
+        return boostTimeRemaining;
+    }
 
-    steeringPenaltyTime
-            = Math.max(0, steeringPenaltyTime - deltaTime);
-}
-    public double getBoostTimeRemaining(){return boostTimeRemaining;} public double getActualSpeed(){return speed * (boostTimeRemaining > 0 ? boostMultiplier : 1); } public abstract void onCollision();
+    public double getActualSpeed() {
+        return speed * (boostTimeRemaining > 0 ? boostMultiplier : 1);
+    }
+
+    public abstract void onCollision();
+
     public void applyBoost(double multiplier, double duration) {
-    boostMultiplier = multiplier;
-    boostTimeRemaining = duration;
-}
+        boostMultiplier = multiplier;
+        boostTimeRemaining = duration;
+    }
 
 }
-
