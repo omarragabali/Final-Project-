@@ -287,9 +287,7 @@ public class FinallProject extends Application {
         Race race = new Race(track, laps, name(0), name(1), (r, bb) -> {
             Vehicle v = r.getPlayerNumber() == 1 ? a : b;
             for (TrackObject o : objects) {
-                if (o.touches(bb)) {
-                    o.applyEffect(v);
-                }
+                o.checkCollision(v, bb);
             }
         });
         Group ca = car(choices[0], ACC[0], 1), cb = car(choices[1], ACC[1], 2);
@@ -358,6 +356,9 @@ public class FinallProject extends Application {
                 while (acc >= STEP) {
                     Bounds pa = bounds(a), pb = bounds(b);
                     if (race.canDrive()) {
+                        for (TrackObject o : objects) {
+                            o.update(STEP);
+                        }
                         drive(a, track, KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D);
                         drive(b, track, KeyCode.UP, KeyCode.DOWN, KeyCode.LEFT, KeyCode.RIGHT);
                     }
