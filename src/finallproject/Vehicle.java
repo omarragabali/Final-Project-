@@ -4,7 +4,7 @@
  */
 package finallproject;
 
-import static javafx.util.Duration.seconds;
+
 
 /**
  *
@@ -130,7 +130,7 @@ public abstract class Vehicle {
     
     public void turnLeft() {
         if (steeringPenaltyTime > 0) {
-            heading -= handling * 0.3;
+            heading -= 0;
         } else {
             heading -= handling;
         }
@@ -139,7 +139,7 @@ public abstract class Vehicle {
     
     public void turnRight() {
         if (steeringPenaltyTime > 0) {
-            heading += handling * 0.3;
+            heading += 0;
         } else {
             heading += handling;
         }
@@ -165,10 +165,11 @@ public abstract class Vehicle {
     steeringPenaltyTime
             = Math.max(0, steeringPenaltyTime - deltaTime);
 }
-    public abstract void onCollision();
+    public double getBoostTimeRemaining(){return boostTimeRemaining;} public double getActualSpeed(){return speed * (boostTimeRemaining > 0 ? boostMultiplier : 1); } public abstract void onCollision();
     public void applyBoost(double multiplier, double duration) {
     boostMultiplier = multiplier;
     boostTimeRemaining = duration;
 }
 
 }
+

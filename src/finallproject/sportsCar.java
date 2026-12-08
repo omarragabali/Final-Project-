@@ -12,7 +12,7 @@ public class sportsCar extends Vehicle {
 
     
     public sportsCar() {
-        super("Sports Car", 250, 5, 3);
+        super("Sports Car", 310, 265.0/60, 152.0/60);
     }
 
     @Override
@@ -25,3 +25,4 @@ public class sportsCar extends Vehicle {
         setSteeringPenaltyTime(2);
     }
 }
+

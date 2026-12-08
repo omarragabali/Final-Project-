@@ -100,6 +100,7 @@ public class Race {
                 player1Current
         );
 
+        if (state == State.FINISHED) return;
         updateRacer(
                 player2,
                 player2Previous,
@@ -129,7 +130,7 @@ public class Race {
 
             if (racer.getNextCheckpoint() == 7) {
 
-                racer.completeLap();
+                racer.completeLap(raceTime);
 
                 if (racer.getLap() >= requiredLaps) {
                     racer.finish(raceTime);
@@ -205,3 +206,5 @@ public class Race {
         return requiredLaps;
     }
 }
+
+

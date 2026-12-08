@@ -1,34 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package finallproject;
-
-/**
- *
- * @author name
- */
+import javafx.scene.Group;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
-
+import javafx.scene.shape.*;
 public class Obstacle extends TrackObject {
-
-    public Obstacle(double x, double y) {
-        super(x - 13, y - 13, 26, 26, createShape());
-
-        getDrawing().setTranslateX(x - 13);
-        getDrawing().setTranslateY(y - 13);
-    }
-
-    private static Circle createShape() {
-        Circle circle = new Circle(13, Color.ORANGERED);
-        circle.setStroke(Color.BLACK);
-        return circle;
-    }
-
-    @Override
-    public void applyEffect(Vehicle vehicle) {
-        vehicle.onCollision();
-        deactivate();
-    }
+ public Obstacle(double x,double y){super(x-12,y-12,24,24,shape());getDrawing().setTranslateX(x-12);getDrawing().setTranslateY(y-12);}
+ private static Group shape(){Ellipse shadow=new Ellipse(12,23,12,4);shadow.setFill(Color.web("#101820"));Polygon cone=new Polygon(12.,0.,23.,22.,1.,22.);cone.setFill(Color.web("#ffa15e"));Polygon stripe=new Polygon(8.,8.,16.,8.,18.,13.,6.,13.);stripe.setFill(Color.web("#fff0da"));return new Group(shadow,cone,stripe);}
+ public void applyEffect(Vehicle v){v.onCollision();deactivate();}
 }

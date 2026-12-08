@@ -12,7 +12,7 @@ public class Bike extends Vehicle {
 
     // Constructor
     public Bike() {
-        super("Bike", 180, 4, 5);
+        super("Bike", 270, 220.0/60, 203.0/60);
     }
 
     @Override
@@ -20,3 +20,4 @@ public class Bike extends Vehicle {
         setSpeed(getSpeed() * 0.3);
     }
 }
+
