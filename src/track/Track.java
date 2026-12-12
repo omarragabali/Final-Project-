@@ -1,4 +1,4 @@
-package finallproject.track;
+package track;
 
 import javafx.geometry.*;
 import javafx.scene.canvas.*;

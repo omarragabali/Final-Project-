@@ -1,6 +1,6 @@
-package finallproject.objects;
+package objects;
 
-import finallproject.vehicle.Vehicle;
+import vehicle.Vehicle;
 
 /**
  *
