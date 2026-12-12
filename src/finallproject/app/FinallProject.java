@@ -1,4 +1,16 @@
-package finallproject;
+package finallproject.app;
+
+import finallproject.game.Race;
+import finallproject.game.Racer;
+import finallproject.objects.Boost;
+import finallproject.objects.Obstacle;
+import finallproject.objects.OilSpill;
+import finallproject.objects.TrackObject;
+import finallproject.track.Track;
+import finallproject.vehicle.Bike;
+import finallproject.vehicle.Truck;
+import finallproject.vehicle.Vehicle;
+import finallproject.vehicle.sportsCar;
 
 import java.util.*;
 import javafx.animation.AnimationTimer;

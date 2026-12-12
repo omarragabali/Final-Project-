@@ -2,23 +2,27 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package finallproject;
+package finallproject.vehicle;
 
 /**
  *
  * @author omarr
  */
-public class Truck extends Vehicle {
+public class sportsCar extends Vehicle {
 
-    // Constructor
-    public Truck() {
-        super("Truck", 224, 158.0/60, 120.0/60);
+    
+    public sportsCar() {
+        super("Sports Car", 310, 265.0/60, 152.0/60);
     }
 
     @Override
     public void onCollision() {
 
-        setSpeed(getSpeed() * 0.8);
+        
+        setSpeed(getSpeed() * 0.6);
+
+        
+        setSteeringPenaltyTime(2);
     }
 }
 

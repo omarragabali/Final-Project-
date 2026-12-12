@@ -1,4 +1,6 @@
-package finallproject;
+package finallproject.objects;
+
+import finallproject.vehicle.Vehicle;
 
 import javafx.scene.Group;
 import javafx.scene.paint.Color;
