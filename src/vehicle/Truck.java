@@ -10,7 +10,7 @@ package vehicle;
  */
 public class Truck extends Vehicle {
 
-    // Constructor
+    
     public Truck() {
         super("Truck", 224, 158.0/60, 120.0/60);
     }
