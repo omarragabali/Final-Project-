@@ -151,8 +151,8 @@ public abstract class Vehicle {
         x += currentSpeed * Math.cos(angle) * deltaTime;
         y += currentSpeed * Math.sin(angle) * deltaTime;
 
-        steeringPenaltyTime
-                = Math.max(0, steeringPenaltyTime - deltaTime);
+        steeringPenaltyTime=Math.max(0, steeringPenaltyTime - deltaTime);
+                
     }
 
     public double getBoostTimeRemaining() {
