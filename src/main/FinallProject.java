@@ -43,7 +43,7 @@ public class FinallProject extends Application {
 
     public void start(Stage s) {
         stage = s;
-        s.setTitle("Top-Down Racing | Night Series");
+        s.setTitle("Car Racing");
         s.focusedProperty().addListener((o, a, b) -> {
             if (!b) {
                 keys.clear();
@@ -97,7 +97,7 @@ public class FinallProject extends Application {
         VBox menu = new VBox(14);
         menu.setPadding(new Insets(36, 54, 30, 54));
         menu.setStyle(BG);
-        menu.getChildren().addAll(label("NIGHT SERIES  /  LOCAL MULTIPLAYER", 12, ACC[0], true), label("Top-Down Racing", 39, "#f1f6fc", true), label("Your name. Your ride. Your race.", 15, "#9aafc8", false));
+        menu.getChildren().addAll(label("ULTIMATE RACING ", 12, ACC[0], true), label("Car Racing", 39, "#f1f6fc", true), label("Your name. Your ride. Your race.", 15, "#9aafc8", false));
         HBox cards = new HBox(22, playerCard(0), playerCard(1));
         menu.getChildren().add(cards);
         HBox controls = new HBox(8);
