@@ -9,12 +9,23 @@ package game;
  * @author Yassin Mostafa
  */
 public class Racer {
+
     private int playerNumber;
     private String name;
     private int lap;
     private int nextCheckpoint;
     private boolean finished;
-    private double finishTime; private double lapStart; private double bestLap = Double.POSITIVE_INFINITY; public double getLapTime(double now){return now-lapStart;} public double getBestLap(){return bestLap;}
+    private double finishTime;
+    private double lapStart;
+    private double bestLap = Double.POSITIVE_INFINITY;
+
+    public double getLapTime(double now) {
+        return now - lapStart;
+    }
+
+    public double getBestLap() {
+        return bestLap;
+    }
 
     public Racer(int playerNumber, String name) {
         this.playerNumber = playerNumber;
@@ -55,7 +66,9 @@ public class Racer {
         }
     }
 
-    void completeLap(double now) { bestLap=Math.min(bestLap,now-lapStart); lapStart=now;
+    void completeLap(double now) {
+        bestLap = Math.min(bestLap, now - lapStart);
+        lapStart = now;
         lap++;
         nextCheckpoint = 1;
     }
@@ -65,11 +78,12 @@ public class Racer {
         finishTime = time;
     }
 
-    void reset() { lapStart=0; bestLap=Double.POSITIVE_INFINITY;
+    void reset() {
+        lapStart = 0;
+        bestLap = Double.POSITIVE_INFINITY;
         lap = 0;
         nextCheckpoint = 1;
         finished = false;
         finishTime = 0;
     }
 }
-
