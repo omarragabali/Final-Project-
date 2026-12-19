@@ -1,5 +1,6 @@
 package main;
 
+
 import game.Race;
 import game.Racer;
 import objects.Boost;
@@ -11,6 +12,8 @@ import vehicle.Bike;
 import vehicle.Truck;
 import vehicle.Vehicle;
 import vehicle.sportsCar;
+
+
 
 import java.util.*;
 import javafx.animation.AnimationTimer;
@@ -66,7 +69,7 @@ public class FinallProject extends Application {
 
     private Label label(String text, int size, String color, boolean bold) {
         Label l = new Label(text);
-        l.setStyle("-fx-text-fill:" + color + ";-fx-font-size:" + size + "px;-fx-font-weight:" + (bold ? "bold" : "normal") + ";");
+        l.setStyle("-fx-text-fill:" + color + ";-fx-font+ color + \";-fx-f-size:" + size + "px;-fx-font-weight:" + (bold ? "bold" : "normal") + ";");
         return l;
     }
 
