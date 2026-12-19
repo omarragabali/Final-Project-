@@ -2,10 +2,10 @@
 package objects;
 import vehicle.Vehicle;
 
-/**
- * This is the parent class for all objects on the track.
- * الكلاس الأب المسؤول عن العناصر الموجودة على الطريق.
- */
+// This is the parent class for all objects on the track.
+//الكلاس الأب المسؤول عن العناصر الموجودة على الطريق
+
+
 
 // store vehicles that are currently touching the object.
 import java.util.HashSet;
